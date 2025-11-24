@@ -1,0 +1,540 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { loadLanguages, getLanguagesByRegion } from "../lib/languages";
+
+const languages = loadLanguages();
+const regions = getLanguagesByRegion();
+const sortedLanguages = [...languages].sort(
+    (a, b) =>
+        parseFloat(b.accuracy.replace("%", "")) -
+        parseFloat(a.accuracy.replace("%", "")),
+);
+---
+
+<Layout
+    title="AI for 1,000+ Languages | Gooey.AI"
+    description="Build AI agents for low-resource languages with Gooey.AI"
+>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="/">
+                    <img src="/logo.png" alt="GOOEY.AI" style="height: 24px;" />
+                </a>
+                <nav class="header-nav">
+                    <a href="#">Explore</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Docs</a>
+                    <a href="#">Blog</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <a href="#" class="sign-in">Sign In</a>
+                <a href="#" class="get-started">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="mx-2">›</span>
+        <span>Languages</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-grid">
+            <!-- Left: Content -->
+            <div class="hero-content">
+                <div class="research-badge">Research by Gooey.AI</div>
+                <h1 class="hero-title">
+                    Low-Code AI for <span class="text-teal"
+                        >1,000+ Languages</span
+                    >
+                </h1>
+                <p class="hero-description">
+                    African-trained speech models + BigTech AI shows
+                    comprehension in local languages. Fine-tuned ASR models now
+                    achieve 80-89% accuracy without machine translation.
+                </p>
+                <p class="hero-subtitle">
+                    Competing AI architectures evaluated for Swahili, Kikuyu &
+                    Kinyarwanda.
+                </p>
+
+                <!-- Partner Logos -->
+                <div class="partners">
+                    <span>Gates Foundation</span>
+                    <span>•</span>
+                    <span>ARTPARK</span>
+                    <span>•</span>
+                    <span>Digital Green</span>
+                    <span>•</span>
+                    <span>AI4Bharat</span>
+                    <span>•</span>
+                    <span>People+AI</span>
+                    <span>•</span>
+                    <span>GIZ</span>
+                </div>
+            </div>
+
+            <!-- Right: Embedded Agent -->
+            <div class="embed-container">
+                <div class="embed-wrapper">
+                    <div id="gooey-embed"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script is:inline>
+        (function() {
+            var script = document.createElement('script');
+            script.src = 'https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js';
+            script.async = true;
+            script.defer = true;
+            script.onload = function() {
+                GooeyEmbed.mount({});
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
+
+    <!-- Leaderboard Section -->
+    <section class="section">
+        <h2 class="section-title">Top Performing Models This Week</h2>
+        <p class="section-subtitle">
+            Semantic accuracy scores from Gates Foundation research.
+            Architecture: ASR + LLM (no machine translation required).
+        </p>
+        <div class="table-container">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Language</th>
+                        <th>Best Stack</th>
+                        <th>Quality</th>
+                        <th>Latency</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        sortedLanguages.slice(0, 5).map((lang, i) => (
+                            <tr>
+                                <td class="rank">{i + 1}</td>
+                                <td class="language">{lang.language}</td>
+                                <td class="stack">
+                                    {lang.asr_model} + {lang.llm_model}
+                                </td>
+                                <td class="quality">{lang.accuracy}</td>
+                                <td class="latency">{lang.latency}</td>
+                                <td>
+                                    <a
+                                        href={`/language/${lang.slug}`}
+                                        class="try-now"
+                                    >
+                                        Try Now →
+                                    </a>
+                                </td>
+                            </tr>
+                        ))
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- High-Impact Languages Grid -->
+    <section class="section">
+        <h2 class="section-title">High-Impact Languages</h2>
+        <div class="languages-grid">
+            {
+                languages.map((lang) => (
+                    <a href={`/language/${lang.slug}`} class="language-card">
+                        <div class="language-flag">{lang.flag}</div>
+                        <div class="language-name">{lang.language}</div>
+                        <div class="language-speakers">
+                            {lang.speakers} speakers
+                        </div>
+                    </a>
+                ))
+            }
+        </div>
+    </section>
+
+    <!-- Explore by Region -->
+    <section class="section">
+        <h2 class="section-title">Explore by Region</h2>
+        <div class="regions-grid">
+            {
+                Object.entries(regions).map(([region, langs]) => (
+                    <div class="region-card">
+                        <h3 class="region-name">{region}</h3>
+                        <div class="region-languages">
+                            {langs.map((lang) => (
+                                <a
+                                    href={`/language/${lang.slug}`}
+                                    class="region-language"
+                                >
+                                    <span>
+                                        {lang.flag} {lang.language}
+                                    </span>
+                                    <span class="arrow">→</span>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .header {
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .header-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .header-nav {
+        display: none;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+        .header-nav {
+            display: flex;
+        }
+    }
+
+    .header-nav a {
+        color: #4b5563;
+        text-decoration: none;
+    }
+
+    .header-nav a:hover {
+        color: #0d9488;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .sign-in {
+        font-size: 0.875rem;
+        color: #4b5563;
+        text-decoration: none;
+    }
+
+    .sign-in:hover {
+        color: #0d9488;
+    }
+
+    .get-started {
+        background: #0d9488;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .get-started:hover {
+        background: #134e4a;
+    }
+
+    .breadcrumb {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1rem;
+        font-size: 0.875rem;
+        color: #6b7280;
+    }
+
+    .breadcrumb a {
+        color: #6b7280;
+        text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+        color: #0d9488;
+    }
+
+    .hero-section {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 3rem 1rem 5rem;
+    }
+
+    .hero-grid {
+        display: grid;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+        .hero-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .hero-content {
+        text-align: left;
+    }
+
+    .research-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #f0fdfa;
+        color: #0d9488;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+    }
+
+    .text-teal {
+        color: #0d9488;
+    }
+
+    .hero-description {
+        font-size: 1.125rem;
+        color: #4b5563;
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        color: #6b7280;
+        margin-bottom: 2rem;
+    }
+
+    .partners {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .partners span:not(:last-child):not(:nth-child(even)) {
+        font-weight: 600;
+    }
+
+    .embed-container {
+        position: relative;
+    }
+
+    .embed-wrapper {
+        background: #f9fafb;
+        border-radius: 1rem;
+        padding: 0.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    #gooey-embed {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        min-height: 450px;
+        background: white;
+    }
+
+    .section {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 3rem 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+        color: #4b5563;
+        margin-bottom: 1.5rem;
+    }
+
+    .table-container {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        overflow: hidden;
+    }
+
+    .leaderboard-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .leaderboard-table th {
+        background: #f9fafb;
+        padding: 1rem 1.5rem;
+        text-align: left;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #4b5563;
+    }
+
+    .leaderboard-table td {
+        padding: 1rem 1.5rem;
+        font-size: 0.875rem;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .leaderboard-table tr:hover {
+        background: #f9fafb;
+    }
+
+    .rank {
+        font-weight: 500;
+        color: #0d9488;
+    }
+
+    .language {
+        font-weight: 500;
+        color: #111827;
+    }
+
+    .stack {
+        color: #4b5563;
+    }
+
+    .quality {
+        color: #16a34a;
+        font-weight: 600;
+    }
+
+    .latency {
+        color: #4b5563;
+    }
+
+    .try-now {
+        color: #0d9488;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .try-now:hover {
+        text-decoration: underline;
+    }
+
+    .languages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .language-card {
+        text-decoration: none;
+        display: block;
+        background: white;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+    }
+
+    .language-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .language-flag {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .language-name {
+        font-weight: 600;
+        color: #134e4a;
+    }
+
+    .language-speakers {
+        font-size: 0.875rem;
+        color: #6b7280;
+    }
+
+    .regions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .region-card {
+        background: white;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .region-name {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .region-languages {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .region-language {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        background: #f9fafb;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .region-language:hover {
+        background: #f0fdfa;
+    }
+
+    .arrow {
+        color: #0d9488;
+    }
+</style>
