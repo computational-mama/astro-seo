@@ -1,272 +1,378 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { loadLanguages, getLanguageBySlug } from '../../lib/languages';
+import Layout from "../../layouts/Layout.astro";
+import { loadLanguages, getLanguageBySlug } from "../../lib/languages";
 
 export function getStaticPaths() {
-  const languages = loadLanguages();
-  return languages.map(lang => ({
-    params: { slug: lang.slug },
-    props: { lang }
-  }));
+    const languages = loadLanguages();
+    return languages.map((lang) => ({
+        params: { slug: lang.slug },
+        props: { lang },
+    }));
 }
 
 const { lang } = Astro.props;
 ---
 
-<Layout title={`${lang.language} AI Models & Voice Bots | Gooey.AI`} description={`Build ${lang.language} voice AI agents with ${lang.accuracy} accuracy using ${lang.asr_model} and ${lang.llm_model}`}>
-  <!-- Header -->
-  <header class="header">
-    <div class="header-container">
-      <div class="header-left">
-        <a href="/">
-          <img src="/logo.png" alt="GOOEY.AI" style="height: 24px;">
-        </a>
-        <nav class="header-nav">
-          <a href="#">Explore</a>
-          <a href="#">Pricing</a>
-          <a href="#">Docs</a>
-          <a href="#">Blog</a>
-        </nav>
-      </div>
-      <div class="header-right">
-        <a href="#" class="sign-in">Sign In</a>
-        <a href="#" class="get-started">Get Started</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Breadcrumb -->
-  <div class="breadcrumb">
-    <a href="/">Home</a>
-    <span>›</span>
-    <a href="/languages">Languages</a>
-    <span>›</span>
-    <span class="current">{lang.language}</span>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="hero-grid">
-      <!-- Left: Content -->
-      <div class="hero-content">
-        <div class="speaker-badge">
-          <span class="pulse"></span>
-          {lang.speakers} Speakers in {lang.region}
-        </div>
-
-        <h1 class="hero-title">
-          Best AI Models for <span class="gradient-text">{lang.language}</span>
-        </h1>
-
-        <p class="hero-description">
-          Build, test, and deploy {lang.language} voice bots on WhatsApp, Web, and Slack with native-quality accuracy.
-        </p>
-
-        <!-- Trust Badges -->
-        <div class="trust-badges">
-          <span class="trust-badge">
-            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-            </svg>
-            {lang.partner_1}
-          </span>
-          <span class="trust-badge">
-            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-            </svg>
-            {lang.partner_2}
-          </span>
-          <span class="trust-badge">
-            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-            </svg>
-            {lang.accuracy} Accuracy
-          </span>
-          <span class="trust-badge">
-            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-            </svg>
-            {lang.latency} Latency
-          </span>
-        </div>
-
-        <!-- CTAs -->
-        <div class="cta-buttons">
-          <a href="#demo" class="btn-primary">Try Live Demo</a>
-          <a href="#" class="btn-secondary">View API Docs</a>
-        </div>
-      </div>
-
-      <!-- Right: Embedded Agent -->
-      <div class="embed-container">
-        <div class="embed-wrapper">
-          <div id="gooey-embed"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script is:inline define:vars={{ embedUrl: lang.embed_url }}>
-    (function() {
-      var script = document.createElement('script');
-      script.src = embedUrl;
-      script.async = true;
-      script.defer = true;
-      script.onload = function() {
-        GooeyEmbed.mount({});
-      };
-      document.head.appendChild(script);
-    })();
-  </script>
-
-  <!-- Golden Recipe Section -->
-  <section id="demo" class="recipe-section">
-    <div class="section-container">
-      <div class="section-header">
-        <h2>The Perfect {lang.language} AI Agent Recipe</h2>
-        <p>ASR + LLM architecture achieves {lang.accuracy} semantic accuracy with {lang.latency} latency. No machine translation required.</p>
-      </div>
-
-      <!-- Pipeline Visualization -->
-      <div class="pipeline-container">
-        <div class="pipeline">
-          <!-- Listener -->
-          <div class="pipeline-step">
-            <div class="step-icon blue">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-              </svg>
+<Layout
+    title={`${lang.language} AI Models & Voice Bots | Gooey.AI`}
+    description={`Build ${lang.language} voice AI agents with ${lang.accuracy} accuracy using ${lang.asr_model} and ${lang.llm_model}`}
+>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="/">
+                    <img
+                        src="/astro-seo/logo.png"
+                        alt="GOOEY.AI"
+                        style="height: 24px;"
+                    />
+                </a>
+                <nav class="header-nav">
+                    <a href="#">Explore</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Docs</a>
+                    <a href="#">Blog</a>
+                </nav>
             </div>
-            <h3>Listener</h3>
-            <p>Speech to Text</p>
-            <span class="model-badge blue">{lang.asr_model}</span>
-          </div>
-
-          <div class="plus-sign">+</div>
-
-          <!-- Brain -->
-          <div class="pipeline-step">
-            <div class="step-icon purple">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-              </svg>
+            <div class="header-right">
+                <a href="#" class="sign-in">Sign In</a>
+                <a href="#" class="get-started">Get Started</a>
             </div>
-            <h3>Brain</h3>
-            <p>Understanding & Response</p>
-            <span class="model-badge purple">{lang.llm_model}</span>
-          </div>
-
-          <div class="plus-sign">+</div>
-
-          <!-- Speaker -->
-          <div class="pipeline-step">
-            <div class="step-icon green">
-              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-              </svg>
-            </div>
-            <h3>Speaker</h3>
-            <p>Text to Speech</p>
-            <span class="model-badge green">{lang.tts_model}</span>
-          </div>
         </div>
-      </div>
+    </header>
 
-      <div class="clone-cta">
-        <a href={lang.clone_bot_url} class="btn-primary">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 20px; height: 20px; margin-right: 8px;">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-          </svg>
-          Clone this Bot
-        </a>
-      </div>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/languages">Languages</a>
+        <span>›</span>
+        <span class="current">{lang.language}</span>
     </div>
-  </section>
 
-  <!-- ASR Benchmarks -->
-  {lang.benchmarks.length > 0 && (
-    <section class="benchmarks-section">
-      <div class="section-container">
-        <div class="section-header">
-          <h2>Accurate Speech to Text Benchmarks</h2>
-          <p>See how our recommended model compares to standard options.</p>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-grid">
+            <!-- Left: Content -->
+            <div class="hero-content">
+                <div class="speaker-badge">
+                    <span class="pulse"></span>
+                    {lang.speakers} Speakers in {lang.region}
+                </div>
+
+                <h1 class="hero-title">
+                    Best AI Models for <span class="gradient-text"
+                        >{lang.language}</span
+                    >
+                </h1>
+
+                <p class="hero-description">
+                    Build, test, and deploy {lang.language} voice bots on WhatsApp,
+                    Web, and Slack with native-quality accuracy.
+                </p>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges">
+                    <span class="trust-badge">
+                        <svg
+                            class="check-icon"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        {lang.partner_1}
+                    </span>
+                    <span class="trust-badge">
+                        <svg
+                            class="check-icon"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        {lang.partner_2}
+                    </span>
+                    <span class="trust-badge">
+                        <svg
+                            class="check-icon"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        {lang.accuracy} Accuracy
+                    </span>
+                    <span class="trust-badge">
+                        <svg
+                            class="check-icon"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                        {lang.latency} Latency
+                    </span>
+                </div>
+
+                <!-- CTAs -->
+                <div class="cta-buttons">
+                    <a href="#demo" class="btn-primary">Try Live Demo</a>
+                    <a href="#" class="btn-secondary">View API Docs</a>
+                </div>
+            </div>
+
+            <!-- Right: Embedded Agent -->
+            <div class="embed-container">
+                <div class="embed-wrapper">
+                    <div id="gooey-embed"></div>
+                </div>
+            </div>
         </div>
-
-        <div class="table-container">
-          <table class="benchmarks-table">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Word Error Rate</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lang.benchmarks.map((bm, i) => (
-                <tr class={i === 0 ? 'recommended' : ''}>
-                  <td class="model-name">
-                    {bm.model}
-                    {i === 0 && <span class="recommended-badge">Recommended</span>}
-                  </td>
-                  <td class={i === 0 ? 'wer-highlight' : 'wer'}>{bm.wer}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <p class="dataset-note">Dataset: {lang.eval_dataset}</p>
-      </div>
     </section>
-  )}
 
-  <!-- Deployment Options -->
-  <section class="deploy-section">
-    <div class="section-container">
-      <div class="section-header">
-        <h2>Deploy Anywhere</h2>
-        <p>Launch your {lang.language} voice bot on any platform.</p>
-      </div>
+    <script is:inline>
+        (function () {
+            var script = document.createElement("script");
+            script.src =
+                "https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js";
+            script.async = true;
+            script.defer = true;
+            script.onload = function () {
+                GooeyEmbed.mount({});
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
 
-      <div class="deploy-grid">
-        <div class="deploy-card">
-          <div class="deploy-icon">📱</div>
-          <h3>WhatsApp</h3>
-          <p>Reach billions of users</p>
-        </div>
-        <div class="deploy-card">
-          <div class="deploy-icon">🌐</div>
-          <h3>Web</h3>
-          <p>Embed on any website</p>
-        </div>
-        <div class="deploy-card">
-          <div class="deploy-icon">📞</div>
-          <h3>Telephony</h3>
-          <p>IVR and call centers</p>
-        </div>
-        <div class="deploy-card">
-          <div class="deploy-icon">💬</div>
-          <h3>Slack</h3>
-          <p>Enterprise workflows</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- <div id="gooey-embed"></div> <script> function onLoadGooeyEmbed() { GooeyEmbed.mount({}); } </script> <script async defer onload="onLoadGooeyEmbed()" src="https://gooey.ai/chat/swahili-jacaranda-gpt-5-a2a-copy-71J/lib.js"></script> -->
 
-  <!-- For Developers -->
-  <section class="developers-section">
-    <div class="section-container">
-      <div class="section-header">
-        <h2>For Developers</h2>
-        <p>Get started with our API in minutes.</p>
-      </div>
+    <!-- Golden Recipe Section -->
+    <section id="demo" class="recipe-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>The Perfect {lang.language} AI Agent Recipe</h2>
+                <p>
+                    ASR + LLM architecture achieves {lang.accuracy} semantic accuracy
+                    with {lang.latency} latency. No machine translation required.
+                </p>
+            </div>
 
-      <div class="code-block">
-        <div class="code-tabs">
-          <button onclick="showTab('python')" id="python-tab" class="tab-active">Python</button>
-          <button onclick="showTab('javascript')" id="javascript-tab" class="tab-inactive">JavaScript</button>
+            <!-- Pipeline Visualization -->
+            <div class="pipeline-container">
+                <div class="pipeline">
+                    <!-- Listener -->
+                    <div class="pipeline-step">
+                        <div class="step-icon blue">
+                            <svg
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3>Listener</h3>
+                        <p>Speech to Text</p>
+                        <span class="model-badge blue">{lang.asr_model}</span>
+                    </div>
+
+                    <div class="plus-sign">+</div>
+
+                    <!-- Brain -->
+                    <div class="pipeline-step">
+                        <div class="step-icon purple">
+                            <svg
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3>Brain</h3>
+                        <p>Understanding & Response</p>
+                        <span class="model-badge purple">{lang.llm_model}</span>
+                    </div>
+
+                    <div class="plus-sign">+</div>
+
+                    <!-- Speaker -->
+                    <div class="pipeline-step">
+                        <div class="step-icon green">
+                            <svg
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <h3>Speaker</h3>
+                        <p>Text to Speech</p>
+                        <span class="model-badge green">{lang.tts_model}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clone-cta">
+                <a href={lang.clone_bot_url} class="btn-primary">
+                    <svg
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        style="width: 20px; height: 20px; margin-right: 8px;"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                        ></path>
+                    </svg>
+                    Clone this Bot
+                </a>
+            </div>
         </div>
-        <div id="python-code" class="code-content">
-          <pre><code set:html={`import gooey
+    </section>
+
+    <!-- ASR Benchmarks -->
+    {
+        lang.benchmarks.length > 0 && (
+            <section class="benchmarks-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2>Accurate Speech to Text Benchmarks</h2>
+                        <p>
+                            See how our recommended model compares to standard
+                            options.
+                        </p>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="benchmarks-table">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Word Error Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {lang.benchmarks.map((bm, i) => (
+                                    <tr class={i === 0 ? "recommended" : ""}>
+                                        <td class="model-name">
+                                            {bm.model}
+                                            {i === 0 && (
+                                                <span class="recommended-badge">
+                                                    Recommended
+                                                </span>
+                                            )}
+                                        </td>
+                                        <td
+                                            class={
+                                                i === 0
+                                                    ? "wer-highlight"
+                                                    : "wer"
+                                            }
+                                        >
+                                            {bm.wer}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="dataset-note">Dataset: {lang.eval_dataset}</p>
+                </div>
+            </section>
+        )
+    }
+
+    <!-- Deployment Options -->
+    <section class="deploy-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Deploy Anywhere</h2>
+                <p>Launch your {lang.language} voice bot on any platform.</p>
+            </div>
+
+            <div class="deploy-grid">
+                <div class="deploy-card">
+                    <div class="deploy-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p>Reach billions of users</p>
+                </div>
+                <div class="deploy-card">
+                    <div class="deploy-icon">🌐</div>
+                    <h3>Web</h3>
+                    <p>Embed on any website</p>
+                </div>
+                <div class="deploy-card">
+                    <div class="deploy-icon">📞</div>
+                    <h3>Telephony</h3>
+                    <p>IVR and call centers</p>
+                </div>
+                <div class="deploy-card">
+                    <div class="deploy-icon">💬</div>
+                    <h3>Slack</h3>
+                    <p>Enterprise workflows</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Developers -->
+    <section class="developers-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>For Developers</h2>
+                <p>Get started with our API in minutes.</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-tabs">
+                    <button
+                        onclick="showTab('python')"
+                        id="python-tab"
+                        class="tab-active">Python</button
+                    >
+                    <button
+                        onclick="showTab('javascript')"
+                        id="javascript-tab"
+                        class="tab-inactive">JavaScript</button
+                    >
+                </div>
+                <div id="python-code" class="code-content">
+                    <pre><code set:html={`import gooey
 
 client = gooey.Gooey()
 
@@ -280,9 +386,13 @@ response = client.copilot.run(
 
 print(response.output_text)
 print(response.output_audio)`} /></pre>
-        </div>
-        <div id="javascript-code" class="code-content" style="display: none;">
-          <pre><code set:html={`import Gooey from 'gooey-sdk';
+                </div>
+                <div
+                    id="javascript-code"
+                    class="code-content"
+                    style="display: none;"
+                >
+                    <pre><code set:html={`import Gooey from 'gooey-sdk';
 
 const client = new Gooey();
 
@@ -296,701 +406,749 @@ const response = await client.copilot.run({
 
 console.log(response.outputText);
 console.log(response.outputAudio);`} /></pre>
+                </div>
+            </div>
+
+            <script is:inline>
+                function showTab(tab) {
+                    document.getElementById("python-code").style.display =
+                        tab === "python" ? "block" : "none";
+                    document.getElementById("javascript-code").style.display =
+                        tab === "javascript" ? "block" : "none";
+                    document.getElementById("python-tab").className =
+                        tab === "python" ? "tab-active" : "tab-inactive";
+                    document.getElementById("javascript-tab").className =
+                        tab === "javascript" ? "tab-active" : "tab-inactive";
+                }
+            </script>
         </div>
-      </div>
-
-      <script is:inline>
-        function showTab(tab) {
-          document.getElementById('python-code').style.display = tab === 'python' ? 'block' : 'none';
-          document.getElementById('javascript-code').style.display = tab === 'javascript' ? 'block' : 'none';
-          document.getElementById('python-tab').className = tab === 'python' ? 'tab-active' : 'tab-inactive';
-          document.getElementById('javascript-tab').className = tab === 'javascript' ? 'tab-active' : 'tab-inactive';
-        }
-      </script>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="faq-section">
-    <div class="section-container">
-      <div class="section-header">
-        <h2>Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>Does ChatGPT support {lang.language} voice?</summary>
-          <p>While ChatGPT has limited {lang.language} capabilities, Gooey.AI uses specialized models like {lang.asr_model} which is trained specifically on {lang.region} {lang.language} speech patterns, achieving {lang.accuracy} accuracy compared to generic models.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What is the best AI model for {lang.language}?</summary>
-          <p>Based on Gates Foundation research, {lang.asr_model} + {lang.llm_model} provides the best results for {lang.language}, with {lang.wer} Word Error Rate and {lang.latency} end-to-end latency.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do I build a {lang.language} voice chatbot?</summary>
-          <p>Clone our pre-configured {lang.language} bot template on Gooey.AI. It comes with {lang.asr_model} for speech recognition, {lang.llm_model} for language understanding, and {lang.tts_model} for voice output. Deploy to WhatsApp, Web, or Telephony in minutes.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is there a free {lang.language} speech-to-text API?</summary>
-          <p>Gooey.AI offers free credits to get started with {lang.language} speech recognition using {lang.asr_model}. Our API supports audio files, real-time streaming, and batch processing with enterprise-grade reliability.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Related Languages -->
-  {lang.related.length > 0 && (
-    <section class="related-section">
-      <div class="section-container">
-        <h3>Related Languages</h3>
-        <div class="related-links">
-          {lang.related.map(rel => (
-            <a href={`/language/${rel.toLowerCase().replace(' ', '-')}`} class="related-link">
-              {rel}
-            </a>
-          ))}
-        </div>
-      </div>
     </section>
-  )}
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary
+                        >Does ChatGPT support {lang.language} voice?</summary
+                    >
+                    <p>
+                        While ChatGPT has limited {lang.language} capabilities, Gooey.AI
+                        uses specialized models like {lang.asr_model} which is trained
+                        specifically on {lang.region}
+                        {lang.language} speech patterns, achieving {
+                            lang.accuracy
+                        } accuracy compared to generic models.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >What is the best AI model for {lang.language}?</summary
+                    >
+                    <p>
+                        Based on Gates Foundation research, {lang.asr_model} + {
+                            lang.llm_model
+                        } provides the best results for {lang.language}, with {
+                            lang.wer
+                        } Word Error Rate and {lang.latency} end-to-end latency.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >How do I build a {lang.language} voice chatbot?</summary
+                    >
+                    <p>
+                        Clone our pre-configured {lang.language} bot template on
+                        Gooey.AI. It comes with {lang.asr_model} for speech recognition,
+                        {lang.llm_model} for language understanding, and {
+                            lang.tts_model
+                        } for voice output. Deploy to WhatsApp, Web, or Telephony
+                        in minutes.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >Is there a free {lang.language} speech-to-text API?</summary
+                    >
+                    <p>
+                        Gooey.AI offers free credits to get started with {
+                            lang.language
+                        } speech recognition using {lang.asr_model}. Our API
+                        supports audio files, real-time streaming, and batch
+                        processing with enterprise-grade reliability.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Languages -->
+    {
+        lang.related.length > 0 && (
+            <section class="related-section">
+                <div class="section-container">
+                    <h3>Related Languages</h3>
+                    <div class="related-links">
+                        {lang.related.map((rel) => (
+                            <a
+                                href={`/language/${rel.toLowerCase().replace(" ", "-")}`}
+                                class="related-link"
+                            >
+                                {rel}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        )
+    }
 </Layout>
 
 <style>
-  .header {
-    border-bottom: 1px solid #f3f4f6;
-    position: sticky;
-    top: 0;
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(12px);
-    z-index: 50;
-  }
+    .header {
+        border-bottom: 1px solid #f3f4f6;
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        z-index: 50;
+    }
 
-  .header-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 64px;
-  }
+    .header-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+    }
 
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-  }
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
 
-  .header-nav {
-    display: none;
-    gap: 1.5rem;
-    font-size: 0.875rem;
-  }
-
-  @media (min-width: 768px) {
     .header-nav {
-      display: flex;
+        display: none;
+        gap: 1.5rem;
+        font-size: 0.875rem;
     }
-  }
 
-  .header-nav a {
-    color: #4b5563;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
+    @media (min-width: 768px) {
+        .header-nav {
+            display: flex;
+        }
+    }
 
-  .header-nav a:hover {
-    color: #0d9488;
-  }
+    .header-nav a {
+        color: #4b5563;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
 
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
+    .header-nav a:hover {
+        color: #0d9488;
+    }
 
-  .sign-in {
-    font-size: 0.875rem;
-    color: #4b5563;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
 
-  .sign-in:hover {
-    color: #0d9488;
-  }
+    .sign-in {
+        font-size: 0.875rem;
+        color: #4b5563;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
 
-  .get-started {
-    background: #0d9488;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
+    .sign-in:hover {
+        color: #0d9488;
+    }
 
-  .get-started:hover {
-    background: #134e4a;
-  }
+    .get-started {
+        background: #0d9488;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
 
-  .breadcrumb {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
-    font-size: 0.875rem;
-    color: #6b7280;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+    .get-started:hover {
+        background: #134e4a;
+    }
 
-  .breadcrumb a {
-    color: #6b7280;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
+    .breadcrumb {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        font-size: 0.875rem;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
 
-  .breadcrumb a:hover {
-    color: #0d9488;
-  }
+    .breadcrumb a {
+        color: #6b7280;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
 
-  .breadcrumb .current {
-    color: #111827;
-  }
+    .breadcrumb a:hover {
+        color: #0d9488;
+    }
 
-  .hero-section {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem 6rem;
-  }
+    .breadcrumb .current {
+        color: #111827;
+    }
 
-  .hero-grid {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
+    .hero-section {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 6rem;
+    }
 
-  @media (min-width: 1024px) {
     .hero-grid {
-      grid-template-columns: 1fr 1fr;
+        display: grid;
+        gap: 3rem;
+        align-items: center;
     }
-  }
 
-  .speaker-badge {
-    display: inline-flex;
-    align-items: center;
-    background: #f0fdfa;
-    color: #0d9488;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
-  }
+    @media (min-width: 1024px) {
+        .hero-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
 
-  .pulse {
-    width: 8px;
-    height: 8px;
-    background: #0d9488;
-    border-radius: 50%;
-    margin-right: 0.5rem;
-    animation: pulse 2s infinite;
-  }
+    .speaker-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #f0fdfa;
+        color: #0d9488;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+    }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-  }
+    .pulse {
+        width: 8px;
+        height: 8px;
+        background: #0d9488;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+        animation: pulse 2s infinite;
+    }
 
-  .hero-title {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 1.5rem;
-    line-height: 1.1;
-  }
+    @keyframes pulse {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.5;
+        }
+    }
 
-  @media (min-width: 768px) {
     .hero-title {
-      font-size: 3rem;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
     }
-  }
 
-  @media (min-width: 1024px) {
-    .hero-title {
-      font-size: 3.75rem;
+    @media (min-width: 768px) {
+        .hero-title {
+            font-size: 3rem;
+        }
     }
-  }
 
-  .gradient-text {
-    background: linear-gradient(135deg, #0d9488 0%, #134e4a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+    @media (min-width: 1024px) {
+        .hero-title {
+            font-size: 3.75rem;
+        }
+    }
 
-  .hero-description {
-    font-size: 1.25rem;
-    color: #4b5563;
-    margin-bottom: 2rem;
-    line-height: 1.6;
-  }
+    .gradient-text {
+        background: linear-gradient(135deg, #0d9488 0%, #134e4a 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
 
-  .trust-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
-  }
+    .hero-description {
+        font-size: 1.25rem;
+        color: #4b5563;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
 
-  .trust-badge {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.875rem;
-    color: #4b5563;
-    background: #f9fafb;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-  }
+    .trust-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+    }
 
-  .check-icon {
-    width: 16px;
-    height: 16px;
-    margin-right: 0.5rem;
-    color: #22c55e;
-  }
+    .trust-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.875rem;
+        color: #4b5563;
+        background: #f9fafb;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+    }
 
-  .cta-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
+    .check-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 0.5rem;
+        color: #22c55e;
+    }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    background: #0d9488;
-    color: white;
-    padding: 1rem 2rem;
-    border-radius: 9999px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s;
-    box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.25);
-  }
+    .cta-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
 
-  .btn-primary:hover {
-    background: #134e4a;
-  }
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        background: #0d9488;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+        box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.25);
+    }
 
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    border: 2px solid #e5e7eb;
-    color: #374151;
-    padding: 1rem 2rem;
-    border-radius: 9999px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
+    .btn-primary:hover {
+        background: #134e4a;
+    }
 
-  .btn-secondary:hover {
-    border-color: #0d9488;
-    color: #0d9488;
-  }
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        border: 2px solid #e5e7eb;
+        color: #374151;
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
 
-  .embed-container {
-    position: relative;
-  }
+    .btn-secondary:hover {
+        border-color: #0d9488;
+        color: #0d9488;
+    }
 
-  .embed-wrapper {
-    background: #f9fafb;
-    border-radius: 1.5rem;
-    padding: 0.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-  }
+    .embed-container {
+        position: relative;
+    }
 
-  #gooey-embed {
-    border-radius: 1rem;
-    overflow: hidden;
-    min-height: 500px;
-    background: white;
-  }
+    .embed-wrapper {
+        background: #f9fafb;
+        border-radius: 1.5rem;
+        padding: 0.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
 
-  .recipe-section {
-    background: #f9fafb;
-    padding: 5rem 0 7rem;
-  }
+    #gooey-embed {
+        border-radius: 1rem;
+        overflow: hidden;
+        min-height: 500px;
+        background: white;
+    }
 
-  .section-container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
+    .recipe-section {
+        background: #f9fafb;
+        padding: 5rem 0 7rem;
+    }
 
-  .section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
+    .section-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
 
-  .section-header h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 1rem;
-  }
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
 
-  @media (min-width: 768px) {
     .section-header h2 {
-      font-size: 2.5rem;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 1rem;
     }
-  }
 
-  .section-header p {
-    font-size: 1.125rem;
-    color: #4b5563;
-    max-width: 42rem;
-    margin: 0 auto;
-  }
+    @media (min-width: 768px) {
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+    }
 
-  .pipeline-container {
-    background: white;
-    border-radius: 1.5rem;
-    padding: 2rem 3rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    margin-bottom: 3rem;
-  }
+    .section-header p {
+        font-size: 1.125rem;
+        color: #4b5563;
+        max-width: 42rem;
+        margin: 0 auto;
+    }
 
-  .pipeline {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
+    .pipeline-container {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2rem 3rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        margin-bottom: 3rem;
+    }
 
-  @media (min-width: 768px) {
     .pipeline {
-      flex-direction: row;
-      justify-content: center;
-      gap: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
     }
-  }
 
-  .pipeline-step {
-    text-align: center;
-  }
+    @media (min-width: 768px) {
+        .pipeline {
+            flex-direction: row;
+            justify-content: center;
+            gap: 2rem;
+        }
+    }
 
-  .step-icon {
-    width: 80px;
-    height: 80px;
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1.5rem;
-    transition: transform 0.2s;
-  }
+    .pipeline-step {
+        text-align: center;
+    }
 
-  .step-icon:hover {
-    transform: scale(1.1);
-  }
+    .step-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        transition: transform 0.2s;
+    }
 
-  .step-icon svg {
-    width: 40px;
-    height: 40px;
-  }
+    .step-icon:hover {
+        transform: scale(1.1);
+    }
 
-  .step-icon.blue {
-    background: #eff6ff;
-    color: #3b82f6;
-  }
+    .step-icon svg {
+        width: 40px;
+        height: 40px;
+    }
 
-  .step-icon.purple {
-    background: #faf5ff;
-    color: #a855f7;
-  }
+    .step-icon.blue {
+        background: #eff6ff;
+        color: #3b82f6;
+    }
 
-  .step-icon.green {
-    background: #f0fdf4;
-    color: #22c55e;
-  }
+    .step-icon.purple {
+        background: #faf5ff;
+        color: #a855f7;
+    }
 
-  .pipeline-step h3 {
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 0.5rem;
-    font-size: 1.125rem;
-  }
+    .step-icon.green {
+        background: #f0fdf4;
+        color: #22c55e;
+    }
 
-  .pipeline-step p {
-    font-size: 0.875rem;
-    color: #6b7280;
-    margin-bottom: 0.75rem;
-  }
+    .pipeline-step h3 {
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0.5rem;
+        font-size: 1.125rem;
+    }
 
-  .model-badge {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
+    .pipeline-step p {
+        font-size: 0.875rem;
+        color: #6b7280;
+        margin-bottom: 0.75rem;
+    }
 
-  .model-badge.blue {
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
+    .model-badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
 
-  .model-badge.purple {
-    background: #f3e8ff;
-    color: #7c3aed;
-  }
+    .model-badge.blue {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
 
-  .model-badge.green {
-    background: #dcfce7;
-    color: #15803d;
-  }
+    .model-badge.purple {
+        background: #f3e8ff;
+        color: #7c3aed;
+    }
 
-  .plus-sign {
-    display: none;
-    font-size: 1.875rem;
-    font-weight: 300;
-    color: #d1d5db;
-  }
+    .model-badge.green {
+        background: #dcfce7;
+        color: #15803d;
+    }
 
-  @media (min-width: 768px) {
     .plus-sign {
-      display: flex;
-      align-items: center;
+        display: none;
+        font-size: 1.875rem;
+        font-weight: 300;
+        color: #d1d5db;
     }
-  }
 
-  .clone-cta {
-    text-align: center;
-  }
+    @media (min-width: 768px) {
+        .plus-sign {
+            display: flex;
+            align-items: center;
+        }
+    }
 
-  .benchmarks-section {
-    padding: 5rem 0 7rem;
-  }
+    .clone-cta {
+        text-align: center;
+    }
 
-  .table-container {
-    background: white;
-    border: 1px solid #f3f4f6;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    margin-bottom: 1rem;
-  }
+    .benchmarks-section {
+        padding: 5rem 0 7rem;
+    }
 
-  .benchmarks-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
+    .table-container {
+        background: white;
+        border: 1px solid #f3f4f6;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1rem;
+    }
 
-  .benchmarks-table th {
-    background: #f9fafb;
-    padding: 1.25rem 2rem;
-    text-align: left;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #4b5563;
-  }
+    .benchmarks-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-  .benchmarks-table td {
-    padding: 1.25rem 2rem;
-    font-size: 0.875rem;
-    border-top: 1px solid #f3f4f6;
-  }
+    .benchmarks-table th {
+        background: #f9fafb;
+        padding: 1.25rem 2rem;
+        text-align: left;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #4b5563;
+    }
 
-  .benchmarks-table tr.recommended {
-    background: rgba(240, 253, 250, 0.5);
-  }
+    .benchmarks-table td {
+        padding: 1.25rem 2rem;
+        font-size: 0.875rem;
+        border-top: 1px solid #f3f4f6;
+    }
 
-  .model-name {
-    font-weight: 500;
-    color: #111827;
-  }
+    .benchmarks-table tr.recommended {
+        background: rgba(240, 253, 250, 0.5);
+    }
 
-  .recommended-badge {
-    margin-left: 0.5rem;
-    font-size: 0.75rem;
-    background: #0d9488;
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-weight: 600;
-  }
+    .model-name {
+        font-weight: 500;
+        color: #111827;
+    }
 
-  .wer {
-    color: #4b5563;
-  }
+    .recommended-badge {
+        margin-left: 0.5rem;
+        font-size: 0.75rem;
+        background: #0d9488;
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-weight: 600;
+    }
 
-  .wer-highlight {
-    color: #0d9488;
-    font-weight: 700;
-    font-size: 1.125rem;
-  }
+    .wer {
+        color: #4b5563;
+    }
 
-  .dataset-note {
-    font-size: 0.875rem;
-    color: #6b7280;
-    text-align: center;
-  }
+    .wer-highlight {
+        color: #0d9488;
+        font-weight: 700;
+        font-size: 1.125rem;
+    }
 
-  .deploy-section {
-    background: #f9fafb;
-    padding: 5rem 0 7rem;
-  }
+    .dataset-note {
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-align: center;
+    }
 
-  .deploy-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
-  }
+    .deploy-section {
+        background: #f9fafb;
+        padding: 5rem 0 7rem;
+    }
 
-  .deploy-card {
-    background: white;
-    border-radius: 1rem;
-    padding: 2rem;
-    text-align: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s;
-  }
+    .deploy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
 
-  .deploy-card:hover {
-    transform: translateY(-4px);
-  }
+    .deploy-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s;
+    }
 
-  .deploy-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
+    .deploy-card:hover {
+        transform: translateY(-4px);
+    }
 
-  .deploy-card h3 {
-    font-weight: 600;
-    color: #134e4a;
-    margin-bottom: 0.5rem;
-  }
+    .deploy-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
 
-  .deploy-card p {
-    font-size: 0.875rem;
-    color: #6b7280;
-  }
+    .deploy-card h3 {
+        font-weight: 600;
+        color: #134e4a;
+        margin-bottom: 0.5rem;
+    }
 
-  .developers-section {
-    padding: 5rem 0 7rem;
-  }
+    .deploy-card p {
+        font-size: 0.875rem;
+        color: #6b7280;
+    }
 
-  .code-block {
-    background: #1e293b;
-    border-radius: 1rem;
-    overflow: hidden;
-  }
+    .developers-section {
+        padding: 5rem 0 7rem;
+    }
 
-  .code-tabs {
-    display: flex;
-    border-bottom: 1px solid #334155;
-  }
+    .code-block {
+        background: #1e293b;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
 
-  .tab-active {
-    padding: 0.75rem 1.5rem;
-    background: #334155;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-  }
+    .code-tabs {
+        display: flex;
+        border-bottom: 1px solid #334155;
+    }
 
-  .tab-inactive {
-    padding: 0.75rem 1.5rem;
-    background: transparent;
-    color: #94a3b8;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-  }
+    .tab-active {
+        padding: 0.75rem 1.5rem;
+        background: #334155;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
 
-  .code-content {
-    padding: 1.5rem;
-  }
+    .tab-inactive {
+        padding: 0.75rem 1.5rem;
+        background: transparent;
+        color: #94a3b8;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+    }
 
-  .code-content pre {
-    margin: 0;
-    color: #e2e8f0;
-    font-size: 0.875rem;
-    overflow-x: auto;
-  }
+    .code-content {
+        padding: 1.5rem;
+    }
 
-  .faq-section {
-    background: #f9fafb;
-    padding: 5rem 0 7rem;
-  }
+    .code-content pre {
+        margin: 0;
+        color: #e2e8f0;
+        font-size: 0.875rem;
+        overflow-x: auto;
+    }
 
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    max-width: 800px;
-    margin: 0 auto;
-  }
+    .faq-section {
+        background: #f9fafb;
+        padding: 5rem 0 7rem;
+    }
 
-  .faq-item {
-    background: white;
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  }
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
 
-  .faq-item summary {
-    font-weight: 600;
-    color: #134e4a;
-    cursor: pointer;
-    list-style: none;
-  }
+    .faq-item {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
 
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
+    .faq-item summary {
+        font-weight: 600;
+        color: #134e4a;
+        cursor: pointer;
+        list-style: none;
+    }
 
-  .faq-item p {
-    color: #6b7280;
-    margin-top: 1rem;
-    line-height: 1.6;
-  }
+    .faq-item summary::-webkit-details-marker {
+        display: none;
+    }
 
-  .related-section {
-    padding: 3rem 0;
-    background: white;
-    text-align: center;
-  }
+    .faq-item p {
+        color: #6b7280;
+        margin-top: 1rem;
+        line-height: 1.6;
+    }
 
-  .related-section h3 {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-  }
+    .related-section {
+        padding: 3rem 0;
+        background: white;
+        text-align: center;
+    }
 
-  .related-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
+    .related-section h3 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
 
-  .related-link {
-    background: #f0fdfa;
-    color: #0d9488;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    text-decoration: none;
-    font-size: 0.875rem;
-    transition: all 0.2s;
-  }
+    .related-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+    }
 
-  .related-link:hover {
-    background: #0d9488;
-    color: white;
-  }
+    .related-link {
+        background: #f0fdfa;
+        color: #0d9488;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+    }
+
+    .related-link:hover {
+        background: #0d9488;
+        color: white;
+    }
 </style>
