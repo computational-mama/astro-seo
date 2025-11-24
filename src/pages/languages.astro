@@ -9,6 +9,8 @@ const sortedLanguages = [...languages].sort(
         parseFloat(b.accuracy.replace("%", "")) -
         parseFloat(a.accuracy.replace("%", "")),
 );
+
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <Layout
@@ -21,7 +23,7 @@ const sortedLanguages = [...languages].sort(
             <div class="header-left">
                 <a href="/">
                     <img
-                        src="/astro-seo/logo.png"
+                        src={`${baseUrl}/logo.png`}
                         alt="GOOEY.AI"
                         style="height: 24px;"
                     />
@@ -93,20 +95,6 @@ const sortedLanguages = [...languages].sort(
         </div>
     </section>
 
-    <script is:inline>
-        (function () {
-            var script = document.createElement("script");
-            script.src =
-                "https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js";
-            script.async = true;
-            script.defer = true;
-            script.onload = function () {
-                GooeyEmbed.mount({});
-            };
-            document.head.appendChild(script);
-        })();
-    </script>
-
     <!-- Leaderboard Section -->
     <section class="section">
         <h2 class="section-title">Top Performing Models This Week</h2>
@@ -139,7 +127,7 @@ const sortedLanguages = [...languages].sort(
                                 <td class="latency">{lang.latency}</td>
                                 <td>
                                     <a
-                                        href={`/astro-seo/language/${lang.slug}`}
+                                        href={`${baseUrl}/language/${lang.slug}`}
                                         class="try-now"
                                     >
                                         Try Now →
@@ -160,7 +148,7 @@ const sortedLanguages = [...languages].sort(
             {
                 languages.map((lang) => (
                     <a
-                        href={`/astro-seo/language/${lang.slug}`}
+                        href={`${baseUrl}/language/${lang.slug}`}
                         class="language-card"
                     >
                         <div class="language-flag">{lang.flag}</div>
@@ -185,7 +173,7 @@ const sortedLanguages = [...languages].sort(
                         <div class="region-languages">
                             {langs.map((lang) => (
                                 <a
-                                    href={`/astro-seo/language/${lang.slug}`}
+                                    href={`${baseUrl}/language/${lang.slug}`}
                                     class="region-language"
                                 >
                                     <span>
@@ -200,6 +188,171 @@ const sortedLanguages = [...languages].sort(
             }
         </div>
     </section>
+    <!-- Why It Matters -->
+    <section class="why-matters-section">
+        <div class="section">
+            <h2 class="section-title">Why Low-Resource Language AI Matters</h2>
+            <div class="why-matters-content">
+                <p class="mb-4">
+                    <strong>Low-resource languages</strong> are spoken by billions
+                    but remain underserved by mainstream AI. While ChatGPT and Google
+                    Assistant work well in English, speakers of Swahili, Assamese,
+                    or Yoruba often face poor accuracy and heavy accents that make
+                    voice AI unusable.
+                </p>
+                <p class="mb-4">
+                    Gooey.AI maintains <strong
+                        >use-case specific leaderboards</strong
+                    > evaluating speech recognition and machine translation models
+                    for low-resource languages. We work with partners like ARTPARK,
+                    Digital Green, AI4Bharat, and the Gates Foundation to benchmark
+                    models against real-world datasets—enabling organizations to
+                    find the best models for their users.
+                </p>
+                <p class="mb-4">
+                    Our <strong>Bulk Evaluation Workflow</strong> lets you test multiple
+                    models against your own CSV/Google Sheet data, scoring transcriptions
+                    via LLM comparison against human references. Whether you're building
+                    WhatsApp bots for agricultural advisories or dialect speech recognition
+                    for healthcare, our platform delivers measurable accuracy.
+                </p>
+                <p>
+                    As a <strong>Digital Public Good</strong>, we're committed
+                    to catalyzing better low-resource language AI through
+                    transparent competition and building representative
+                    open-source datasets.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary
+                        >What is programmatic SEO for low-resource languages?</summary
+                    >
+                    <p>
+                        Programmatic SEO for low-resource languages involves
+                        creating scalable, data-driven landing pages for each
+                        language we support. Instead of manually creating pages,
+                        we use templates and structured data to automatically
+                        generate optimized pages that rank for language-specific
+                        search queries.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >How accurate are these AI models for low-resource
+                        languages?</summary
+                    >
+                    <p>
+                        Our top models achieve 80-89% semantic accuracy for
+                        languages like Kinyarwanda, Swahili, and Kikuyu. This is
+                        based on Gates Foundation research evaluating different
+                        ASR + LLM architectures. We use specialized
+                        African-trained speech models combined with frontier
+                        LLMs like GPT-5 and Gemini 2.5 Pro.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >Can I deploy these voice agents to WhatsApp?</summary
+                    >
+                    <p>
+                        Yes! Gooey.AI supports deployment to WhatsApp, Web,
+                        Telephony (IVR), and Slack. You can clone any of our
+                        pre-configured language bots and deploy them to your
+                        preferred platform in minutes. No coding required for
+                        basic deployments.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >What's the difference between ASR + LLM vs ASR + MT +
+                        LLM?</summary
+                    >
+                    <p>
+                        Traditional approaches use Machine Translation (MT) to
+                        convert low-resource languages to English before
+                        processing with an LLM. Our research shows that modern
+                        LLMs like GPT-5 and Gemini 2.5 Pro can understand
+                        low-resource language text directly, eliminating the MT
+                        step and reducing latency while improving accuracy.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I get started building a voice bot?</summary
+                    >
+                    <p>
+                        Click "Try Now" on any language to see a live demo. You
+                        can then clone the bot configuration and customize it
+                        with your own prompts, knowledge base, and voice
+                        settings. We offer free credits to get started, and our
+                        API supports both simple no-code deployments and
+                        advanced integrations.
+                    </p>
+                </details>
+                <details class="faq-item">
+                    <summary
+                        >Which organizations have validated these models?</summary
+                    >
+                    <p>
+                        Our low-resource language models have been evaluated in
+                        research partnerships with the Gates Foundation,
+                        ARTPARK, Digital Green, AI4Bharat, People+AI, and GIZ.
+                        These evaluations focus on real-world use cases in
+                        agriculture, healthcare, and education across Africa and
+                        South Asia.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+    <!-- Footer CTA -->
+    <section class="footer-cta-section">
+        <div class="section">
+            <h2 class="cta-title">Don't see your language?</h2>
+            <p class="cta-description">
+                We're constantly adding new languages. Request support or
+                fine-tuning for your specific needs.
+            </p>
+            <a href="#" class="cta-button">
+                Request a Language / Fine-tuning
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-copyright">
+                    © 2025 Gooey.AI. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script is:inline>
+        (function () {
+            var script = document.createElement("script");
+            script.src =
+                "https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js";
+            script.async = true;
+            script.defer = true;
+            script.onload = function () {
+                GooeyEmbed.mount({});
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
 </Layout>
 
 <style>
@@ -543,6 +696,159 @@ const sortedLanguages = [...languages].sort(
     }
 
     .arrow {
+        color: #0d9488;
+    }
+
+    .why-matters-section {
+        background: #f0fdfa;
+        padding: 5rem 0 7rem;
+    }
+
+    .why-matters-content {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1.125rem;
+        line-height: 1.75;
+        color: #4b5563;
+    }
+
+    .why-matters-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    .why-matters-content strong {
+        color: #111827;
+        font-weight: 600;
+    }
+
+    .faq-section {
+        background: #f9fafb;
+        padding: 5rem 0 7rem;
+    }
+
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .faq-item {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-item summary {
+        font-weight: 600;
+        color: #134e4a;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq-item summary::after {
+        content: "→";
+        font-size: 1.25rem;
+        color: #0d9488;
+        transition: transform 0.3s;
+        transform: rotate(90deg);
+    }
+
+    .faq-item[open] summary::after {
+        transform: rotate(-90deg);
+    }
+
+    .faq-item p {
+        color: #6b7280;
+        margin-top: 1rem;
+        line-height: 1.6;
+    }
+
+    .footer-cta-section {
+        padding: 4rem 1.5rem;
+        text-align: center;
+    }
+
+    .cta-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 1rem;
+    }
+
+    .cta-description {
+        color: #4b5563;
+        margin-bottom: 1.5rem;
+        font-size: 1rem;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: #0d9488;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+    .cta-button:hover {
+        background: #134e4a;
+    }
+
+    .footer {
+        border-top: 1px solid #e5e7eb;
+        padding: 3rem 0;
+    }
+
+    .footer-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+        .footer-content {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    .footer-copyright {
+        font-size: 0.875rem;
+        color: #6b7280;
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+    }
+
+    .footer-links a {
+        color: #6b7280;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
         color: #0d9488;
     }
 </style>

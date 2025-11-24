@@ -11,6 +11,7 @@ export function getStaticPaths() {
 }
 
 const { lang } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <Layout
@@ -23,7 +24,7 @@ const { lang } = Astro.props;
             <div class="header-left">
                 <a href="/">
                     <img
-                        src="/astro-seo/logo.png"
+                        src={`${baseUrl}/logo.png`}
                         alt="GOOEY.AI"
                         style="height: 24px;"
                     />
@@ -46,7 +47,7 @@ const { lang } = Astro.props;
     <div class="breadcrumb">
         <a href="/">Home</a>
         <span>›</span>
-        <a href="/languages">Languages</a>
+        <a href={`${baseUrl}/languages`}>Languages</a>
         <span>›</span>
         <span class="current">{lang.language}</span>
     </div>
@@ -144,11 +145,10 @@ const { lang } = Astro.props;
         </div>
     </section>
 
-    <script is:inline>
+    <script is:inline define:vars={{ embedUrl: lang.embed_url }}>
         (function () {
             var script = document.createElement("script");
-            script.src =
-                "https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js";
+            script.src = embedUrl;
             script.async = true;
             script.defer = true;
             script.onload = function () {
@@ -157,8 +157,6 @@ const { lang } = Astro.props;
             document.head.appendChild(script);
         })();
     </script>
-
-    <!-- <div id="gooey-embed"></div> <script> function onLoadGooeyEmbed() { GooeyEmbed.mount({}); } </script> <script async defer onload="onLoadGooeyEmbed()" src="https://gooey.ai/chat/swahili-jacaranda-gpt-5-a2a-copy-71J/lib.js"></script> -->
 
     <!-- Golden Recipe Section -->
     <section id="demo" class="recipe-section">
