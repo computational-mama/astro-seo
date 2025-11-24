@@ -90,12 +90,13 @@ const sortedLanguages = [...languages].sort(
     </section>
 
     <script is:inline>
-        (function() {
-            var script = document.createElement('script');
-            script.src = 'https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js';
+        (function () {
+            var script = document.createElement("script");
+            script.src =
+                "https://gooey.ai/chat/kinyarwanda-mbazagpt5mt-a2a-D2q/lib.js";
             script.async = true;
             script.defer = true;
-            script.onload = function() {
+            script.onload = function () {
                 GooeyEmbed.mount({});
             };
             document.head.appendChild(script);
@@ -154,7 +155,10 @@ const sortedLanguages = [...languages].sort(
         <div class="languages-grid">
             {
                 languages.map((lang) => (
-                    <a href={`/language/${lang.slug}`} class="language-card">
+                    <a
+                        href={`/astro-seo/language/${lang.slug}`}
+                        class="language-card"
+                    >
                         <div class="language-flag">{lang.flag}</div>
                         <div class="language-name">{lang.language}</div>
                         <div class="language-speakers">
@@ -177,7 +181,7 @@ const sortedLanguages = [...languages].sort(
                         <div class="region-languages">
                             {langs.map((lang) => (
                                 <a
-                                    href={`/language/${lang.slug}`}
+                                    href={`/astro-seo/language/${lang.slug}`}
                                     class="region-language"
                                 >
                                     <span>
