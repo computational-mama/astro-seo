@@ -1,0 +1,95 @@
+key,section,english_text,description,context
+header.nav.explore,Header,Explore,Navigation link,Top navigation menu
+header.nav.pricing,Header,Pricing,Navigation link,Top navigation menu
+header.nav.docs,Header,Docs,Navigation link,Top navigation menu
+header.nav.blog,Header,Blog,Navigation link,Top navigation menu
+header.signin,Header,Sign In,Button text,Top header action
+header.getstarted,Header,Get Started,Button text,Top header CTA
+breadcrumb.home,Breadcrumb,Home,Breadcrumb link,Navigation breadcrumb
+breadcrumb.languages,Breadcrumb,Languages,Breadcrumb link,Navigation breadcrumb
+hero.speakers_badge,Hero,"Speakers in {region}",Badge text,Hero section badge with region variable
+hero.title_prefix,Hero,Best AI Models for,Hero title prefix,Hero section title
+hero.description,Hero,"Build, test, and deploy {language} voice bots on WhatsApp, Web, and Slack with native-quality accuracy.",Hero description,Main hero description with language variable
+hero.trust.accuracy,Hero,Accuracy,Trust badge,Trust indicators section
+hero.trust.latency,Hero,Latency,Trust badge,Trust indicators section
+hero.cta.demo,Hero,Try Live Demo,Primary CTA,Main call-to-action button
+hero.cta.docs,Hero,View API Docs,Secondary CTA,Secondary call-to-action button
+recipe.title,Recipe,"The Perfect {language} AI Agent Recipe",Section heading,Recipe section title with language variable
+recipe.description,Recipe,"ASR + LLM architecture achieves {accuracy} semantic accuracy with {latency} latency. No machine translation required.",Section description,Recipe section description with accuracy and latency variables
+recipe.listener.title,Recipe,Listener,Pipeline step title,Speech-to-text step
+recipe.listener.subtitle,Recipe,Speech to Text,Pipeline step subtitle,Speech-to-text description
+recipe.brain.title,Recipe,Brain,Pipeline step title,LLM processing step
+recipe.brain.subtitle,Recipe,Understanding & Response,Pipeline step subtitle,LLM processing description
+recipe.speaker.title,Recipe,Speaker,Pipeline step title,Text-to-speech step
+recipe.speaker.subtitle,Recipe,Text to Speech,Pipeline step subtitle,Text-to-speech description
+recipe.cta.clone,Recipe,Clone this Bot,Button text,Clone bot CTA
+benchmark.title,Benchmark,Accurate Speech to Text Benchmarks,Section heading,Benchmarks section title
+benchmark.description,Benchmark,See how our recommended model compares to standard options.,Section description,Benchmarks section description
+benchmark.table.model,Benchmark,Model,Table header,Benchmarks table column
+benchmark.table.wer,Benchmark,Word Error Rate,Table header,Benchmarks table column
+benchmark.badge.recommended,Benchmark,Recommended,Badge text,Recommended model indicator
+benchmark.dataset_note,Benchmark,Dataset:,Label text,Dataset reference label
+deploy.title,Deploy,Deploy Anywhere,Section heading,Deployment options section
+deploy.description,Deploy,"Launch your {language} voice bot on any platform.",Section description,Deployment description with language variable
+deploy.whatsapp.title,Deploy,WhatsApp,Platform name,Deployment platform option
+deploy.whatsapp.description,Deploy,Reach billions of users,Platform description,WhatsApp deployment description
+deploy.web.title,Deploy,Web,Platform name,Deployment platform option
+deploy.web.description,Deploy,Embed on any website,Platform description,Web deployment description
+deploy.telephony.title,Deploy,Telephony,Platform name,Deployment platform option
+deploy.telephony.description,Deploy,IVR and call centers,Platform description,Telephony deployment description
+deploy.slack.title,Deploy,Slack,Platform name,Deployment platform option
+deploy.slack.description,Deploy,Enterprise workflows,Platform description,Slack deployment description
+developers.title,Developers,For Developers,Section heading,Developer section title
+developers.description,Developers,Get started with our API in minutes.,Section description,Developer section description
+developers.tab.python,Developers,Python,Tab label,Code example tab
+developers.tab.javascript,Developers,JavaScript,Tab label,Code example tab
+faq.title,FAQ,Frequently Asked Questions,Section heading,FAQ section title
+faq.chatgpt.question,FAQ,"Does ChatGPT support {language} voice?",FAQ question,FAQ question with language variable
+faq.chatgpt.answer,FAQ,"While ChatGPT has limited {language} capabilities, Gooey.AI uses specialized models like {asr_model} which is trained specifically on {region} {language} speech patterns, achieving {accuracy} accuracy compared to generic models.",FAQ answer,FAQ answer with multiple variables
+faq.best_model.question,FAQ,"What is the best AI model for {language}?",FAQ question,FAQ question with language variable
+faq.best_model.answer,FAQ,"Based on Gates Foundation research, {asr_model} + {llm_model} provides the best results for {language}, with {wer} Word Error Rate and {latency} end-to-end latency.",FAQ answer,FAQ answer with multiple variables
+faq.build.question,FAQ,"How do I build a {language} voice chatbot?",FAQ question,FAQ question with language variable
+faq.build.answer,FAQ,"Clone our pre-configured {language} bot template on Gooey.AI. It comes with {asr_model} for speech recognition, {llm_model} for language understanding, and {tts_model} for voice output. Deploy to WhatsApp, Web, or Telephony in minutes.",FAQ answer,FAQ answer with multiple variables
+faq.free_api.question,FAQ,"Is there a free {language} speech-to-text API?",FAQ question,FAQ question with language variable
+faq.free_api.answer,FAQ,"Gooey.AI offers free credits to get started with {language} speech recognition using {asr_model}. Our API supports audio files, real-time streaming, and batch processing with enterprise-grade reliability.",FAQ answer,FAQ answer with multiple variables
+related.title,Related,Related Languages,Section heading,Related languages section
+languages_page.hero.badge,Languages Hero,Research by Gooey.AI,Badge text,Research attribution badge
+languages_page.hero.title,Languages Hero,"Low-Code AI for 1,000+ Languages",Hero title,Languages listing page title
+languages_page.hero.description,Languages Hero,"African-trained speech models + BigTech AI shows comprehension in local languages. Fine-tuned ASR models now achieve 80-89% accuracy without machine translation.",Hero description,Languages page hero description
+languages_page.hero.subtitle,Languages Hero,"Competing AI architectures evaluated for Swahili, Kikuyu & Kinyarwanda.",Hero subtitle,Research focus subtitle
+languages_page.leaderboard.title,Languages Leaderboard,Top Performing Models This Week,Section heading,Leaderboard section title
+languages_page.leaderboard.description,Languages Leaderboard,"Semantic accuracy scores from Gates Foundation research. Architecture: ASR + LLM (no machine translation required).",Section description,Leaderboard description
+languages_page.leaderboard.rank,Languages Leaderboard,Rank,Table header,Leaderboard table column
+languages_page.leaderboard.language,Languages Leaderboard,Language,Table header,Leaderboard table column
+languages_page.leaderboard.stack,Languages Leaderboard,Best Stack,Table header,Leaderboard table column
+languages_page.leaderboard.quality,Languages Leaderboard,Quality,Table header,Leaderboard table column
+languages_page.leaderboard.latency,Languages Leaderboard,Latency,Table header,Leaderboard table column
+languages_page.leaderboard.action,Languages Leaderboard,Action,Table header,Leaderboard table column
+languages_page.leaderboard.try_now,Languages Leaderboard,Try Now →,Button text,Leaderboard action button
+languages_page.grid.title,Languages Grid,High-Impact Languages,Section heading,Languages grid section
+languages_page.grid.speakers,Languages Grid,speakers,Label text,Speaker count label
+languages_page.region.title,Languages by Region,Explore by Region,Section heading,Regional listing section
+languages_page.why.title,Why It Matters,Why Low-Resource Language AI Matters,Section heading,Why section title
+languages_page.why.intro,Why It Matters,"Low-resource languages are spoken by billions but remain underserved by mainstream AI. While ChatGPT and Google Assistant work well in English, speakers of Swahili, Assamese, or Yoruba often face poor accuracy and heavy accents that make voice AI unusable.",Paragraph text,Why section introduction
+languages_page.why.leaderboards,Why It Matters,"Gooey.AI maintains use-case specific leaderboards evaluating speech recognition and machine translation models for low-resource languages. We work with partners like ARTPARK, Digital Green, AI4Bharat, and the Gates Foundation to benchmark models against real-world datasets—enabling organizations to find the best models for their users.",Paragraph text,Why section leaderboards explanation
+languages_page.why.workflow,Why It Matters,"Our Bulk Evaluation Workflow lets you test multiple models against your own CSV/Google Sheet data, scoring transcriptions via LLM comparison against human references. Whether you're building WhatsApp bots for agricultural advisories or dialect speech recognition for healthcare, our platform delivers measurable accuracy.",Paragraph text,Why section workflow explanation
+languages_page.why.dpg,Why It Matters,"As a Digital Public Good, we're committed to catalyzing better low-resource language AI through transparent competition and building representative open-source datasets.",Paragraph text,Why section digital public good statement
+languages_page.faq.programmatic_seo.question,Languages FAQ,What is programmatic SEO for low-resource languages?,FAQ question,FAQ about programmatic SEO
+languages_page.faq.programmatic_seo.answer,Languages FAQ,"Programmatic SEO for low-resource languages involves creating scalable, data-driven landing pages for each language we support. Instead of manually creating pages, we use templates and structured data to automatically generate optimized pages that rank for language-specific search queries.",FAQ answer,Programmatic SEO explanation
+languages_page.faq.accuracy.question,Languages FAQ,How accurate are these AI models for low-resource languages?,FAQ question,FAQ about accuracy
+languages_page.faq.accuracy.answer,Languages FAQ,"Our top models achieve 80-89% semantic accuracy for languages like Kinyarwanda, Swahili, and Kikuyu. This is based on Gates Foundation research evaluating different ASR + LLM architectures. We use specialized African-trained speech models combined with frontier LLMs like GPT-5 and Gemini 2.5 Pro.",FAQ answer,Accuracy explanation
+languages_page.faq.whatsapp.question,Languages FAQ,Can I deploy these voice agents to WhatsApp?,FAQ question,FAQ about WhatsApp deployment
+languages_page.faq.whatsapp.answer,Languages FAQ,"Yes! Gooey.AI supports deployment to WhatsApp, Web, Telephony (IVR), and Slack. You can clone any of our pre-configured language bots and deploy them to your preferred platform in minutes. No coding required for basic deployments.",FAQ answer,WhatsApp deployment explanation
+languages_page.faq.architecture.question,Languages FAQ,"What's the difference between ASR + LLM vs ASR + MT + LLM?",FAQ question,FAQ about architecture
+languages_page.faq.architecture.answer,Languages FAQ,"Traditional approaches use Machine Translation (MT) to convert low-resource languages to English before processing with an LLM. Our research shows that modern LLMs like GPT-5 and Gemini 2.5 Pro can understand low-resource language text directly, eliminating the MT step and reducing latency while improving accuracy.",FAQ answer,Architecture comparison
+languages_page.faq.getting_started.question,Languages FAQ,How do I get started building a voice bot?,FAQ question,FAQ about getting started
+languages_page.faq.getting_started.answer,Languages FAQ,"Click ""Try Now"" on any language to see a live demo. You can then clone the bot configuration and customize it with your own prompts, knowledge base, and voice settings. We offer free credits to get started, and our API supports both simple no-code deployments and advanced integrations.",FAQ answer,Getting started explanation
+languages_page.faq.validation.question,Languages FAQ,Which organizations have validated these models?,FAQ question,FAQ about validation
+languages_page.faq.validation.answer,Languages FAQ,"Our low-resource language models have been evaluated in research partnerships with the Gates Foundation, ARTPARK, Digital Green, AI4Bharat, People+AI, and GIZ. These evaluations focus on real-world use cases in agriculture, healthcare, and education across Africa and South Asia.",FAQ answer,Validation organizations
+footer.cta.title,Footer CTA,Don't see your language?,Footer CTA title,Footer call-to-action
+footer.cta.description,Footer CTA,We're constantly adding new languages. Request support or fine-tuning for your specific needs.,Footer CTA description,Footer call-to-action description
+footer.cta.button,Footer CTA,Request a Language / Fine-tuning,Button text,Footer CTA button
+footer.copyright,Footer,© 2025 Gooey.AI. All rights reserved.,Copyright text,Footer copyright notice
+footer.link.privacy,Footer,Privacy,Footer link,Legal footer link
+footer.link.terms,Footer,Terms,Footer link,Legal footer link
+footer.link.contact,Footer,Contact,Footer link,Contact footer link

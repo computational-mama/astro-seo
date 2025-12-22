@@ -1,0 +1,31 @@
+slug,script_type,text_direction,writing_system,iso_639_1,iso_639_3,script_code,font_family,character_set,plural_forms,date_format,number_format,supports_rtl,locale_code
+swahili,Latin,ltr,Alphabet,sw,swa,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,sw_TZ
+kinyarwanda,Latin,ltr,Alphabet,rw,kin,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,rw_RW
+kikuyu,Latin,ltr,Alphabet,ki,kik,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ki_KE
+hindi,Devanagari,ltr,Abugida,hi,hin,Deva,"'Noto Sans Devanagari', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,hi_IN
+telugu,Telugu,ltr,Abugida,te,tel,Telu,"'Noto Sans Telugu', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,te_IN
+amharic,Ethiopic,ltr,Abugida,am,amh,Ethi,"'Noto Sans Ethiopic', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,am_ET
+yoruba,Latin,ltr,Alphabet,yo,yor,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,yo_NG
+hausa,Latin,ltr,Alphabet,ha,hau,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ha_NG
+luganda,Latin,ltr,Alphabet,lg,lug,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,lg_UG
+oromo,Latin,ltr,Alphabet,om,orm,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,om_ET
+somali,Latin,ltr,Alphabet,so,som,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,so_SO
+igbo,Latin,ltr,Alphabet,ig,ibo,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ig_NG
+zulu,Latin,ltr,Alphabet,zu,zul,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,zu_ZA
+xhosa,Latin,ltr,Alphabet,xh,xho,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,xh_ZA
+shona,Latin,ltr,Alphabet,sn,sna,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,sn_ZW
+kirundi,Latin,ltr,Alphabet,rn,run,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,rn_BI
+lingala,Latin,ltr,Alphabet,ln,lin,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ln_CD
+wolof,Latin,ltr,Alphabet,wo,wol,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,wo_SN
+marathi,Devanagari,ltr,Abugida,mr,mar,Deva,"'Noto Sans Devanagari', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,mr_IN
+bengali,Bengali,ltr,Abugida,bn,ben,Beng,"'Noto Sans Bengali', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,bn_BD
+tamil,Tamil,ltr,Abugida,ta,tam,Taml,"'Noto Sans Tamil', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,ta_IN
+kannada,Kannada,ltr,Abugida,kn,kan,Knda,"'Noto Sans Kannada', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,kn_IN
+gujarati,Gujarati,ltr,Abugida,gu,guj,Gujr,"'Noto Sans Gujarati', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,gu_IN
+punjabi,Gurmukhi,ltr,Abugida,pa,pan,Guru,"'Noto Sans Gurmukhi', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,pa_IN
+malayalam,Malayalam,ltr,Abugida,ml,mal,Mlym,"'Noto Sans Malayalam', sans-serif",UTF-8,2,DD/MM/YYYY,"1,23,456.78",false,ml_IN
+sinhala,Sinhala,ltr,Abugida,si,sin,Sinh,"'Noto Sans Sinhala', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,si_LK
+nepali,Devanagari,ltr,Abugida,ne,nep,Deva,"'Noto Sans Devanagari', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ne_NP
+akan,Latin,ltr,Alphabet,ak,aka,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ak_GH
+ewe,Latin,ltr,Alphabet,ee,ewe,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ee_GH
+fula,Latin,ltr,Alphabet,ff,ful,Latn,"'Inter', sans-serif",UTF-8,2,DD/MM/YYYY,"1,234.56",false,ff_NG
